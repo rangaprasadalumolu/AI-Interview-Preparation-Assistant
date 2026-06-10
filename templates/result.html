@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Analysis Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Resume Analysis Report</h1>
+
+<div class="score-card">
+
+<h2>ATS Score</h2>
+
+<h1>{{ result['ats_score'] }}%</h1>
+
+</div>
+
+<div class="card">
+
+<h2>Resume Summary</h2>
+
+<p>{{ result['resume_summary'] }}</p>
+
+</div>
+
+<div class="card">
+
+<h2>Skills Found</h2>
+
+<ul>
+
+{% for skill in result['skills_found'] %}
+<li>{{ skill }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Missing Skills</h2>
+
+<ul>
+
+{% for skill in result['missing_skills'] %}
+<li>{{ skill }}</li>
+{% endfor %}
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Technical Questions & Answers</h2>
+
+{% for item in result['technical_questions'] %}
+
+<div class="question-card">
+
+<h3>Question</h3>
+
+<p>{{ item.question }}</p>
+
+<button class="btn-primary"
+        onclick="toggleAnswer(this)">
+    Show Answer
+</button>
+
+<div class="answer"
+     style="display:none;">
+
+    <h3>Answer</h3>
+
+    <p>{{ item.answer }}</p>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<div class="card">
+
+<h2>HR Questions & Answers</h2>
+
+{% for item in result['hr_questions'] %}
+
+<div class="question-card">
+
+<h3>Question</h3>
+
+<p>{{ item.question }}</p>
+
+<h3>Answer</h3>
+
+<p>{{ item.answer }}</p>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+<script>
+
+function toggleAnswer(btn){
+
+    let answer = btn.nextElementSibling;
+
+    if(answer.style.display === "none"){
+
+        answer.style.display = "block";
+
+        btn.innerText = "Hide Answer";
+
+    }else{
+
+        answer.style.display = "none";
+
+        btn.innerText = "Show Answer";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
